@@ -676,21 +676,6 @@
     <p class="greeting" style="margin-bottom:16px;">원활한 행사 준비를 위해 참석 가능 여부를<br>간단히 남겨 주시면 감사하겠습니다.</p>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSf2y-ljrjn_8UfqCv_tHZzTeIg-QEZxfBwHGEaa0Fe0l1_GlA/viewform" class="submit-btn">참석 여부 확인하기</a>
   </section>
-
-  <section class="section reveal">
-    <div class="sec-label">Blessing</div>
-    <div class="sec-title">축복의 마음 남기기</div>
-    <div class="form-field">
-      <input id="guestName" type="text" placeholder="성함 / 소속 (예: 홍길동 대표)">
-    </div>
-    <div class="form-field">
-      <textarea id="guestBlessing" placeholder="위워크 컴퍼니의 새로운 출발을 응원하는 한마디를 남겨 주세요."></textarea>
-    </div>
-    <button type="button" id="submitRsvpBtn" class="submit-btn">축복의 마음 남기기</button>
-    <div id="formMsg" class="form-msg"></div>
-
-    <div id="guestFeed" class="guest-feed" style="display:none;"></div>
-  </section>
 </div>
 
 <div id="brochureModal" class="brochure-modal" role="dialog" aria-modal="true" aria-label="회사 소개 브로슈어 확대 보기">
@@ -715,73 +700,6 @@
       if (e.target === brochureModal) closeBrochure();
     });
   }
-
-  // Blessing guestbook
-  function renderGuestbook() {
-    var feed = document.getElementById("guestFeed");
-    var items = [];
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      if (k && k.indexOf("ww_blessing_") === 0) {
-        try { items.push(JSON.parse(localStorage.getItem(k))); } catch(e) {}
-      }
-    }
-    items.sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); });
-    feed.innerHTML = "";
-    if (items.length === 0) {
-      feed.style.display = "none";
-      return;
-    }
-    feed.style.display = "flex";
-    items.forEach(function(item) {
-      var card = document.createElement("div");
-      card.className = "guest-card";
-      var top = document.createElement("div");
-      top.className = "guest-top";
-      var nameEl = document.createElement("span");
-      nameEl.className = "guest-name";
-      nameEl.textContent = item.name;
-      top.appendChild(nameEl);
-      card.appendChild(top);
-      if (item.msg) {
-        var bodyEl = document.createElement("div");
-        bodyEl.className = "guest-body";
-        bodyEl.textContent = item.msg;
-        card.appendChild(bodyEl);
-      }
-      feed.appendChild(card);
-    });
-  }
-
-  var submitBtn = document.getElementById("submitRsvpBtn");
-  var formMsg = document.getElementById("formMsg");
-  submitBtn.addEventListener("click", function() {
-    var name = document.getElementById("guestName").value.trim();
-    var msg = document.getElementById("guestBlessing").value.trim();
-    if (!name) {
-      formMsg.textContent = "성함 또는 소속을 입력해 주세요.";
-      formMsg.classList.add("show");
-      return;
-    }
-    if (!msg) {
-      formMsg.textContent = "축복의 메시지를 입력해 주세요.";
-      formMsg.classList.add("show");
-      return;
-    }
-    var key = "ww_blessing_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-    localStorage.setItem(key, JSON.stringify({
-      name: name,
-      msg: msg,
-      ts: Date.now()
-    }));
-    document.getElementById("guestName").value = "";
-    document.getElementById("guestBlessing").value = "";
-    formMsg.textContent = name + "님의 소중한 축복의 마음이 등록되었습니다.";
-    formMsg.classList.add("show");
-    renderGuestbook();
-  });
-
-  renderGuestbook();
 
   // Scroll reveal observer
   var reveals = document.querySelectorAll(".reveal");
