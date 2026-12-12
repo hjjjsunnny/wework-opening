@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>위워크컴퍼니 개업식 초대장</title>
+<meta name="description" content="2026. 12. 18 (금) · 18:00 | 에코델타시티 반도아이비플래닛 · 위워크컴퍼니 개업식에 초대합니다.">
+<link rel="icon" href="logo2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600&display=swap">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="위워크컴퍼니">
+<meta property="og:title" content="위워크컴퍼니 개업식 초대장">
+<meta property="og:description" content="2026. 12. 18 (금) · 18:00 | 에코델타시티 반도아이비플래닛">
+<meta property="og:image" content="https://hjjjsunnny.github.io/wework-opening/og-cover.png">
+<meta property="og:image:width" content="945">
+<meta property="og:image:height" content="920">
+<meta property="og:url" content="https://hjjjsunnny.github.io/wework-opening/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="위워크컴퍼니 개업식 초대장">
+<meta name="twitter:description" content="2026. 12. 18 (금) · 18:00 | 에코델타시티 반도아이비플래닛">
+<meta name="twitter:image" content="https://hjjjsunnny.github.io/wework-opening/og-cover.png">
+<style>
+  @font-face {
+    font-family: 'Parisienne';
+    src: url('parisienne.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Montserrat';
+    src: url('montserrat.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #091524;
+    --surface: #0E2036;
+    --surface-sub: #142B47;
+    --ink: #FAF7F0;
+    --ink-2: #D8D2C5;
+    --ink-3: #9CA8B8;
+    --accent: #E5C578;
+    --accent-soft: rgba(229, 197, 120, 0.14);
+    --line: rgba(229, 197, 120, 0.32);
+    --line-strong: rgba(229, 197, 120, 0.65);
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Hahmlet', serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(52px + env(safe-area-inset-bottom));
+  }
+
+  /* Serif mode switch */
+  body.font-serif {
+    font-family: 'Hahmlet', serif;
+  }
+  body.font-serif h1,
+  body.font-serif .sec-title,
+  body.font-serif .event-name,
+  body.font-serif .greeting,
+  body.font-serif .signature,
+  body.font-serif .info-v {
+    font-family: 'Hahmlet', serif;
+  }
+
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 24px 20px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Ambient gold particles */
+  .gold-bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Cover entrance animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expandLine {
+    from { width: 0; opacity: 0; }
+    to { width: 42px; opacity: 1; }
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-120%) skewX(-18deg); }
+    35%, 100% { transform: translateX(220%) skewX(-18deg); }
+  }
+
+  .anim-1 { opacity: 0; animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
+  .anim-2 { opacity: 0; animation: expandLine 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards; }
+  .anim-3 { opacity: 0; animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards; }
+  .anim-4 { opacity: 0; animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards; }
+  .anim-5 { opacity: 0; animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Font toggle pill */
+  .font-toggle-bar {
+    text-align: right;
+    margin-bottom: 12px;
+  }
+  .font-toggle-btn {
+    appearance: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--accent);
+    padding: 6px 14px;
+    font-size: 11.5px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+  .font-toggle-btn strong {
+    color: var(--ink);
+    margin-left: 2px;
+  }
+
+  /* Cover */
+  .cover {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 42px 26px 36px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+
+  .logo-box {
+    margin: 0 auto 18px;
+    text-align: center;
+  }
+  .brand-logo {
+    width: 90px;
+    max-width: 50%;
+    height: auto;
+    display: inline-block;
+  }
+
+  .gold-divider {
+    width: 36px;
+    height: 1px;
+    background: var(--line-strong);
+    margin: 14px auto 14px;
+  }
+
+  .eyebrow {
+    font-family: 'Parisienne', cursive;
+    font-size: 23px;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  h1 {
+    font-weight: 600;
+    font-size: 13.5px;
+    letter-spacing: -0.02em;
+    line-height: 1.45;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .host {
+    font-size: 13px;
+    color: var(--ink-2);
+    letter-spacing: 0.04em;
+    margin-bottom: 24px;
+  }
+  .host strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 22px;
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    font-family: 'Montserrat', 'Pretendard', -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 13.5px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Sections */
+  .section {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .sec-label {
+    font-family: 'Parisienne', cursive;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 400;
+  }
+
+  .sec-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .greeting {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.85;
+    letter-spacing: -0.035em;
+    word-break: keep-all;
+  }
+  .greeting p + p { margin-top: 12px; }
+  .signature {
+    margin-top: 22px;
+    text-align: right;
+    font-size: 13.5px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Schedule timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .event-card {
+    background: var(--surface-sub);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+  }
+  .event-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .event-time {
+    font-family: 'Montserrat', 'Pretendard', -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .event-name {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .event-place {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .event-desc {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    letter-spacing: -0.03em;
+    word-break: keep-all;
+  }
+
+  /* Location */
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-row:first-child { padding-top: 0; }
+  .info-k {
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+  .info-v {
+    font-size: 13.5px;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    word-break: keep-all;
+    line-height: 1.65;
+  }
+  .loc-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .loc-detail-item + .loc-detail-item {
+    margin-top: 4px;
+  }
+  .loc-dot {
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  .map-btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .map-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    border: 1px solid var(--line-strong);
+    color: var(--accent);
+    text-decoration: none;
+    background: var(--surface-sub);
+    font-weight: 500;
+    border-radius: 2px;
+    transition: all 0.15s ease;
+  }
+  .map-btn:active {
+    background: var(--accent);
+    color: #091524;
+  }
+
+  /* Inline RSVP & Blessing Guestbook */
+  .rsvp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .rsvp-choice {
+    appearance: none;
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .rsvp-choice.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .rsvp-check {
+    color: var(--accent);
+    font-size: 13px;
+    opacity: 0;
+  }
+  .rsvp-choice.active .rsvp-check {
+    opacity: 1;
+  }
+  .form-field {
+    margin-bottom: 10px;
+  }
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    outline: none;
+    border-radius: 2px;
+  }
+  .form-field textarea {
+    resize: vertical;
+    min-height: 72px;
+    line-height: 1.5;
+  }
+  .form-field input:focus,
+  .form-field textarea:focus {
+    border-color: var(--accent);
+  }
+  .form-msg {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--accent);
+    display: none;
+  }
+  .form-msg.show {
+    display: block;
+  }
+  .guest-feed {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .guest-card {
+    background: var(--surface-sub);
+    border-left: 2px solid var(--accent);
+    padding: 12px 14px;
+  }
+  .guest-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .guest-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .guest-tag {
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    padding: 2px 7px;
+    border-radius: 2px;
+  }
+  .guest-body {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  /* RSVP Button */
+  .submit-btn {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    background: var(--accent);
+    color: #091524;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 2px;
+    box-shadow: 0 4px 14px rgba(229, 197, 120, 0.25);
+  }
+  .submit-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    animation: shimmer 4.2s ease-in-out infinite;
+  }
+  .submit-btn:active { opacity: 0.88; }
+
+  /* Brochure preview & lightbox */
+  .brochure-frame {
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    background: #071220;
+    cursor: pointer;
+    position: relative;
+  }
+  .brochure-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .brochure-hint {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-top: 8px;
+  }
+  .brochure-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(5, 11, 20, 0.94);
+    padding: 20px 14px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .brochure-modal.open {
+    display: flex;
+  }
+  .brochure-modal img {
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+  .brochure-close {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--accent);
+    padding: 7px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+<canvas id="goldCanvas" class="gold-bg-canvas"></canvas>
+  <div class="wrap">
+  <header class="cover">
+    <div class="logo-box anim-1">
+      <img src="logo2.png" alt="WEWORK COMPANY" class="brand-logo">
+    </div>
+    <div class="gold-divider anim-2"></div>
+    <div class="eyebrow anim-3">Grand Opening Invitation</div>
+    <h1 class="anim-4">개업식에 초대합니다</h1>
+    <div class="host anim-4">대표 <strong>정승혜</strong></div>
+    <div class="date-badge anim-5">2026. 12. 18 <span style="font-family:'Hahmlet',serif;letter-spacing:0;">(금)</span> · 18:00</div>
+  </header>
+
+  <section class="section reveal">
+    <div class="sec-label">Invitation</div>
+    <div class="sec-title">초대의 말씀</div>
+    <div class="greeting">
+      <p>항상 아낌없는 응원과 관심을 보내주시는<br>모든 분들께 진심으로 감사드립니다.</p>
+      <p>위워크컴퍼니가 새로운 공간에서<br>뜻깊은 첫걸음을 내딛습니다.<br>개업 기원식과 사업 설명회를 마련하였으니<br>귀한 걸음으로 자리를 빛내주시면 감사하겠습니다.</p>
+    </div>
+    <div class="signature">위워크컴퍼니 대표 정승혜 올림</div>
+  </section>
+
+  <section class="section reveal">
+    <div class="sec-label">Schedule</div>
+    <div class="sec-title">일정 및 장소 안내</div>
+    <div class="timeline">
+      <div class="event-card">
+        <div class="event-head">
+          <span class="event-name">1부 · 개업 기원식</span>
+          <span class="event-time">18:00</span>
+        </div>
+        <div class="event-place">A1동 801호 (위워크컴퍼니 사무실)</div>
+        <div class="event-desc">위워크컴퍼니의 새로운 시작을 함께 축복해 주시면 감사하겠습니다.</div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-head">
+          <span class="event-name">2부 · 사업 설명회</span>
+          <span class="event-time">19:00</span>
+        </div>
+        <div class="event-place">A2동 6번 컨퍼런스홀</div>
+        <div class="event-desc">위워크컴퍼니의 사업 분야와 비전을 소개합니다.</div>
+        <div class="map-btn-group" style="margin-top:12px;">
+          <button type="button" id="openBrochureBtn" class="map-btn" style="font-family:inherit;cursor:pointer;">회사 소개 브로슈어</button>
+          <a href="https://weworkcompany.com/" class="map-btn">공식 홈페이지</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="sec-label">Location</div>
+    <div class="sec-title">오시는 길</div>
+    <div class="info-row">
+      <span class="info-k">주소</span>
+      <span class="info-v">부산광역시 강서구 에코2로 127<br><strong>에코델타시티 반도아이비플래닛</strong></span>
+      <div class="map-btn-group">
+        <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%97%90%EC%BD%942%EB%A1%9C%20127" class="map-btn">네이버지도로 열기</a>
+        <a href="https://place.map.kakao.com/652470396" class="map-btn">카카오맵으로 열기</a>
+      </div>
+    </div>
+    <div class="info-row">
+      <span class="info-k">위치 상세</span>
+      <div class="info-v">
+        <div class="loc-detail-item">
+          <span class="loc-dot">·</span>
+          <div>
+            <div><strong>18:00 개업 기원식</strong></div>
+            <div>A1동 801호 (위워크컴퍼니 사무실)</div>
+          </div>
+        </div>
+        <div class="loc-detail-item">
+          <span class="loc-dot">·</span>
+          <div>
+            <div><strong>19:00 사업 설명회</strong></div>
+            <div>A2동 지하 1층 관리사무소 방면 6번 컨퍼런스홀</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="info-row">
+      <span class="info-k">주차 안내</span>
+      <span class="info-v">차량 이용 시 건물 인근 도로변 주차 공간을<br>편히 이용해 주시기 바랍니다.</span>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="sec-label">Rsvp</div>
+    <div class="sec-title">참석 여부 확인</div>
+    <p class="greeting" style="margin-bottom:16px;">원활한 행사 준비를 위해 참석 가능 여부를<br>간단히 남겨 주시면 감사하겠습니다.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSf2y-ljrjn_8UfqCv_tHZzTeIg-QEZxfBwHGEaa0Fe0l1_GlA/viewform" class="submit-btn">참석 여부 확인하기</a>
+  </section>
+
+  <section class="section reveal">
+    <div class="sec-label">Blessing</div>
+    <div class="sec-title">축복의 마음 남기기</div>
+    <div class="form-field">
+      <input id="guestName" type="text" placeholder="성함 / 소속 (예: 홍길동 대표)">
+    </div>
+    <div class="form-field">
+      <textarea id="guestBlessing" placeholder="위워크컴퍼니의 새로운 출발을 응원하는 한마디를 남겨 주세요."></textarea>
+    </div>
+    <button type="button" id="submitRsvpBtn" class="submit-btn">축복의 마음 남기기</button>
+    <div id="formMsg" class="form-msg"></div>
+
+    <div id="guestFeed" class="guest-feed" style="display:none;"></div>
+  </section>
+</div>
+
+<div id="brochureModal" class="brochure-modal" role="dialog" aria-modal="true" aria-label="회사 소개 브로슈어 확대 보기">
+  <img src="brochure-page2.png" alt="위워크컴퍼니 교육 사업 영역 브로슈어">
+  <button type="button" id="closeBrochureBtn" class="brochure-close">닫기</button>
+</div>
+
+<script>
+(function() {
+  // Brochure modal
+  var brochureModal = document.getElementById("brochureModal");
+  var openBtn1 = document.getElementById("openBrochureBtn");
+  var openBtn2 = document.getElementById("openBrochureBtn2");
+  var closeBtn = document.getElementById("closeBrochureBtn");
+  function openBrochure() { brochureModal.classList.add("open"); }
+  function closeBrochure() { brochureModal.classList.remove("open"); }
+  if (openBtn1) openBtn1.addEventListener("click", openBrochure);
+  if (openBtn2) openBtn2.addEventListener("click", openBrochure);
+  if (closeBtn) closeBtn.addEventListener("click", closeBrochure);
+  if (brochureModal) {
+    brochureModal.addEventListener("click", function(e) {
+      if (e.target === brochureModal) closeBrochure();
+    });
+  }
+
+  // Blessing guestbook
+  function renderGuestbook() {
+    var feed = document.getElementById("guestFeed");
+    var items = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf("ww_blessing_") === 0) {
+        try { items.push(JSON.parse(localStorage.getItem(k))); } catch(e) {}
+      }
+    }
+    items.sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); });
+    feed.innerHTML = "";
+    if (items.length === 0) {
+      feed.style.display = "none";
+      return;
+    }
+    feed.style.display = "flex";
+    items.forEach(function(item) {
+      var card = document.createElement("div");
+      card.className = "guest-card";
+      var top = document.createElement("div");
+      top.className = "guest-top";
+      var nameEl = document.createElement("span");
+      nameEl.className = "guest-name";
+      nameEl.textContent = item.name;
+      top.appendChild(nameEl);
+      card.appendChild(top);
+      if (item.msg) {
+        var bodyEl = document.createElement("div");
+        bodyEl.className = "guest-body";
+        bodyEl.textContent = item.msg;
+        card.appendChild(bodyEl);
+      }
+      feed.appendChild(card);
+    });
+  }
+
+  var submitBtn = document.getElementById("submitRsvpBtn");
+  var formMsg = document.getElementById("formMsg");
+  submitBtn.addEventListener("click", function() {
+    var name = document.getElementById("guestName").value.trim();
+    var msg = document.getElementById("guestBlessing").value.trim();
+    if (!name) {
+      formMsg.textContent = "성함 또는 소속을 입력해 주세요.";
+      formMsg.classList.add("show");
+      return;
+    }
+    if (!msg) {
+      formMsg.textContent = "축복의 메시지를 입력해 주세요.";
+      formMsg.classList.add("show");
+      return;
+    }
+    var key = "ww_blessing_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+    localStorage.setItem(key, JSON.stringify({
+      name: name,
+      msg: msg,
+      ts: Date.now()
+    }));
+    document.getElementById("guestName").value = "";
+    document.getElementById("guestBlessing").value = "";
+    formMsg.textContent = name + "님의 소중한 축복의 마음이 등록되었습니다.";
+    formMsg.classList.add("show");
+    renderGuestbook();
+  });
+
+  renderGuestbook();
+
+  // Scroll reveal observer
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function(el) { obs.observe(el); });
+  } else {
+    reveals.forEach(function(el) { el.classList.add("visible"); });
+  }
+
+  // Subtle floating gold dust
+  var canvas = document.getElementById("goldCanvas");
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext("2d");
+    var w = 0, h = 0, particles = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    for (var i = 0; i < 20; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.4 + 0.5,
+        vy: -(Math.random() * 0.25 + 0.1),
+        vx: (Math.random() - 0.5) * 0.15,
+        a: Math.random() * 0.4 + 0.15
+      });
+    }
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.y += p.vy;
+        p.x += p.vx;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(229, 197, 120, " + p.a + ")";
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
+})();
+</script>
+</body>
+</html>
